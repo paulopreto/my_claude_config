@@ -1,6 +1,7 @@
-# Skills globais do Claude Code (lidas por modules/50-skills.sh)
+# Skills globais do Claude Code (lidas por modules/50-skills.sh e install.ps1)
 # Formato: origem | skill | commit
-# A coluna commit é a revisão revisada de cada origem; vazia = ainda não fixada (o módulo avisa).
-vercel-labs/skills | find-skills |
-blader/humanizer | humanizer |
-pbakaus/impeccable | impeccable |
+# commit = revisão auditada da origem. O 'npx skills add' não aceita pin: o campo é registro,
+# e a revisão instalada aparece em ~/.agents/.skill-lock.json (campo commit).
+vercel-labs/skills | find-skills | 48f4d097ff5bf9692d28d728c345356aecf85c25
+blader/humanizer | humanizer | a7d8ee075f06e624024beac0d4485b179a5e16ab
+pbakaus/impeccable | impeccable | 476a2f7f355f3787f9239d553344305d546c070d

@@ -23,11 +23,11 @@ run_20_ai_memory() {
   confirm "Instalar ai-memory (cargo), inicializar e configurar hooks/MCP/instruções do Claude Code?" || return 0
 
   if [ -n "$AI_MEMORY_REV" ]; then
-    run "cargo install ai-memory @ $AI_MEMORY_REV" \
-      cargo install --git "$AI_MEMORY_REPO" --rev "$AI_MEMORY_REV" --locked ai-memory
+    run "cargo install ai-memory-cli @ $AI_MEMORY_REV" \
+      cargo install --git "$AI_MEMORY_REPO" --rev "$AI_MEMORY_REV" --locked ai-memory-cli
   else
     run "cargo install ai-memory (HEAD, não fixado)" \
-      cargo install --git "$AI_MEMORY_REPO" --locked ai-memory
+      cargo install --git "$AI_MEMORY_REPO" --locked ai-memory-cli
   fi
 
   # Sem --force: não sobrescreve um config.toml existente (preserva o pepper de autenticação da máquina).

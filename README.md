@@ -13,7 +13,7 @@ O repositório guarda scripts, módulos e documentação. Não guarda segredos, 
 
 ## Pré-requisitos
 
-- Linux ou macOS. No Windows, use WSL (não há instalador PowerShell).
+- Linux, macOS ou Windows (PowerShell 5.1+ ou 7, com Git for Windows para o kit e a statusline).
 - Git.
 - Acesso à internet para baixar ferramentas e plugins.
 - Claude Code instalado (verificação pelo módulo `10-prereqs`: não verificado neste checkout).
@@ -74,12 +74,26 @@ Detalhes em [docs/SEGURANCA.md](docs/SEGURANCA.md).
 
 ## Windows
 
-Não há instalador PowerShell. Use WSL, com uma distribuição Linux, e siga as instruções de Linux dentro do WSL.
+No PowerShell, dentro da pasta do repositório:
+
+```powershell
+pwsh -File .\install.ps1 -DryRun     # mostra o que faria
+pwsh -File .\install.ps1             # pergunta antes de cada módulo
+pwsh -File .\install.ps1 -Yes -Only settings
+```
+
+Os mesmos módulos do `install.sh` (`-Only` e `-Skip` aceitam `prereqs`, `ai-memory`, `graphify`, `kit`, `skills`, `plugins`, `statusline`, `settings`). Diferenças:
+
+- O kit de modo Deus e a statusline são bash: precisam do **Git for Windows** (Git Bash) no PATH.
+- O ai-memory não cria serviço no Windows. Suba o servidor manualmente com `ai-memory serve --transport http`; o instalador avisa.
+- Nada de sistema é instalado sozinho: o módulo `prereqs` mostra o comando `winget` para o que faltar.
+
+Testes: `pwsh -File tests\run.ps1` (usa HOME temporário, não toca no seu).
 
 ## Pendências antes de confiar nesta configuração
 
-- A revisão do ai-memory não está fixada. Não verificado se a versão instalada é a mesma em todas as máquinas.
-- `SL_REV` está vazio. A revisão da statusline (módulo 70) não está fixada.
-- O trecho de conta e plano da statusline está em desenvolvimento no PR `feat/account-segment`, ainda não mesclado.
-- Não testado em macOS.
-- Não testado em Windows fora do WSL.
+- A revisão do ai-memory (`032ec2fc`, ai-memory-cli 2.3.2) é o último commit com essa versão; não consegui provar que é o commit exato do binário instalado na máquina de origem.
+- A statusline está fixada em `943d502`, a `main` que já inclui o trecho de conta e plano (`SL_NOACCOUNT`).
+- As skills não aceitam pin no `npx skills add`; a coluna commit em `skills.txt` é só registro.
+- Não testado em macOS: o instalador bash só foi checado estaticamente para bash 3.2.
+- Windows: testado só com PowerShell 7.7 em Linux (dry-run, settings, statusline, kit, skills, graphify, plugins em HOME temporário). Não testado no Windows de verdade nem no PowerShell 5.1; ai-memory não foi compilado nos testes.

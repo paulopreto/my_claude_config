@@ -81,11 +81,11 @@ fi
 T_DOC="$(mktemp -d)"
 doc_out="$(HOME="$T_DOC" bash "$REPO/doctor.sh" 2>&1)"
 doc_rc=$?
-if printf '%s\n' "$doc_out" | grep -q 'syntax error'; then
+if grep -q 'syntax error' <<< "$doc_out"; then
   ko "doctor.sh sem erro de sintaxe" "$(printf '%s\n' "$doc_out" | grep 'syntax error' | head -n1)"
 elif [ "$doc_rc" -ne 0 ] && [ "$doc_rc" -ne 1 ]; then
   ko "doctor.sh termina com código 0 ou 1" "rc=$doc_rc"
-elif printf '%s\n' "$doc_out" | grep -q '^RESUMO:'; then
+elif grep -q '^RESUMO:' <<< "$doc_out"; then
   ok "doctor.sh roda com HOME temporário (rc=$doc_rc) e imprime RESUMO"
 else
   ko "doctor.sh imprime RESUMO" "linha de resumo ausente"

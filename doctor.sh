@@ -50,7 +50,7 @@ else
   block="$(printf '%s\n' "$plist" | grep -i -A6 'superpowers' || true)"
   if [ -z "$block" ]; then
     report FAIL "superpowers desativado" "plugin superpowers não aparece em 'claude plugin list'"
-  elif printf '%s\n' "$block" | grep -qiE 'disabled|✘'; then
+  elif grep -qiE 'disabled|✘' <<< "$block"; then
     report PASS "superpowers desativado"
   else
     report FAIL "superpowers desativado" "superpowers aparece sem status disabled/✘"
