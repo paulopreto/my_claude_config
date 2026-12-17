@@ -1,0 +1,6 @@
+# Skills globais do Claude Code (lidas por modules/50-skills.sh)
+# Formato: origem | skill | commit
+# A coluna commit é a revisão revisada de cada origem; vazia = ainda não fixada (o módulo avisa).
+vercel-labs/skills | find-skills |
+blader/humanizer | humanizer |
+pbakaus/impeccable | impeccable |

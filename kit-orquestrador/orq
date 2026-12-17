@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# orq — abre o Claude Code no modo orquestrador, em qualquer projeto.
+#
+#   Orquestrador (cérebro): opus | fable          (atalhos: o, f)
+#   Executor     (braço):   sonnet | haiku        (atalhos: s, h)
+#   Compactação:            40 | 60               (60 = tarefa extensa)
+#
+# Uso:
+#   orq                       repete a última combinação
+#   orq fable sonnet          define a combinação e abre
+#   orq o h 60                atalhos + compactação em 60%
+#   orq deus                  fable + sonnet + 60% + esforço max
+#   orq status                mostra a combinação atual
+#   orq set opus haiku        só salva, sem abrir
+#   orq fable sonnet -- -c    argumentos depois de "--" vão para o claude
+
+set -euo pipefail
+
+CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/orquestrador"
+CONF="$CONF_DIR/modelos.conf"
+
+ORQ="opus"; EXE="sonnet"; PCT="40"; EFF="xhigh"
+[[ -f "$CONF" ]] && source "$CONF"
+
+erro() { echo "orq: $*" >&2; exit 1; }
+
+normaliza_orq() { case "$1" in o|opus) echo opus ;; f|fable) echo fable ;; *) erro "orquestrador inválido '$1' (opus|fable)";; esac; }
+normaliza_exe() { case "$1" in s|sonnet) echo sonnet ;; h|haiku) echo haiku ;; *) erro "executor inválido '$1' (sonnet|haiku)";; esac; }
+normaliza_pct() { case "$1" in 40|60) echo "$1" ;; *) erro "compactação inválida '$1' (40|60)";; esac; }
+
+# Executor usado na sessão: o do projeto tem prioridade sobre o global.
+arquivo_executor() {
+  if [[ -f ".claude/agents/executor.md" ]]; then echo ".claude/agents/executor.md"
+  else echo "$HOME/.claude/agents/executor.md"; fi
+}
+
+mostra() {
+  echo "Orquestrador: $ORQ | Executor: $EXE | Compactação: ${PCT}% | Esforço: $EFF"
+  echo "Executor em: $(arquivo_executor)"
+}
+
+aplica() {
+  local exe_file; exe_file="$(arquivo_executor)"
+  [[ -e "$exe_file" ]] || erro "executor.md não encontrado. Rode kit-orquestrador/instalar.sh."
+  sed -i --follow-symlinks "0,/^model:.*/s//model: $EXE/" "$exe_file"
+  mkdir -p "$CONF_DIR"
+  printf 'ORQ="%s"\nEXE="%s"\nPCT="%s"\nEFF="%s"\n' "$ORQ" "$EXE" "$PCT" "$EFF" > "$CONF"
+}
+
+MODO="abrir"
+EXTRA=()
+POS=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --) shift; EXTRA=("$@"); break ;;
+    *) POS+=("$1"); shift ;;
+  esac
+done
+set -- "${POS[@]+"${POS[@]}"}"
+
+case "${1:-}" in
+  status) mostra; exit 0 ;;
+  set) MODO="salvar"; shift ;;
+  deus) ORQ="fable"; EXE="sonnet"; PCT="60"; EFF="max"; shift ;;
+  -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+esac
+
+if [[ $# -ge 1 ]]; then ORQ="$(normaliza_orq "$1")"; EFF="xhigh"; fi
+[[ $# -ge 2 ]] && EXE="$(normaliza_exe "$2")"
+[[ $# -ge 3 ]] && PCT="$(normaliza_pct "$3")"
+
+aplica
+mostra
+[[ "$MODO" == "salvar" ]] && exit 0
+
+CLAUDE_AUTOCOMPACT_PCT_OVERRIDE="$PCT" exec claude --agent orquestrador --model "$ORQ" --effort "$EFF" "${EXTRA[@]+"${EXTRA[@]}"}"
