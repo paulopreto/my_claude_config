@@ -1,0 +1,13 @@
+settings.json.bak-*
+*.bak-*
+.credentials.json
+history.jsonl
+projects/
+sessions/
+shell-snapshots/
+backups/
+config.toml
+token*
+*pepper*
+*.key
+.env*
