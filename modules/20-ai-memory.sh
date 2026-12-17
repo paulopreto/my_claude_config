@@ -5,7 +5,7 @@
 # (pode vir do ambiente: AI_MEMORY_REV=<commit> bash install.sh --only 20).
 # Sem ela o módulo recusa instalar, a menos que se use --allow-unpinned.
 AI_MEMORY_REPO="${AI_MEMORY_REPO:-https://github.com/akitaonrails/ai-memory}"
-AI_MEMORY_REV="${AI_MEMORY_REV:-}"   # A FIXAR (revisão a fixar)
+AI_MEMORY_REV="${AI_MEMORY_REV:-032ec2fc0394bc8f6553868d136c12c45ceff3bf}"   # fixado: ai-memory-cli 2.3.2 (último commit com essa versão)
 
 run_20_ai_memory() {
   local aim="${CARGO_HOME:-$HOME/.cargo}/bin/ai-memory" unit_dir unit conteudo

@@ -4,7 +4,7 @@
 # REVISÃO A FIXAR: SL_REV está vazia de propósito. Fixe um commit (de main, já mesclado)
 # em SL_REV ou no ambiente. Sem ela o módulo recusa. Não depender de PR ainda não mesclado.
 SL_REPO="${SL_REPO:-https://github.com/paulopreto/claude_statusline.git}"
-SL_REV="${SL_REV:-}"   # A FIXAR (revisão a fixar)
+SL_REV="${SL_REV:-943d502f5b64ceb916407dd2d60f64f8b56a2f20fd007e4ee11bfcf36dc1d2f1}"   # fixado: main de claude_statusline (inclui SL_NOACCOUNT)
 
 run_70_statusline() {
   local cache="${XDG_CACHE_HOME:-$HOME/.cache}/vaila-claude-config/claude_statusline"
